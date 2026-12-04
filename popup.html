@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>StackLens</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/popup.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand"><img src="icons/32.png" width="23" height="23" alt="">StackLens</div>
+    <div class="controls">
+      <button id="site-switch" class="icon-button switch" type="button" aria-pressed="true" disabled><i aria-hidden="true"></i></button>
+      <button id="settings-toggle" class="icon-button" type="button" aria-controls="settings" aria-expanded="false"><span class="symbol" aria-hidden="true">⚙︎</span></button>
+      <button id="theme-toggle" class="icon-button" type="button">
+        <span class="moon-icon" aria-hidden="true"></span>
+        <span class="sun-icon symbol" aria-hidden="true">☀︎</span>
+      </button>
+    </div>
+  </header>
+  <aside id="settings" hidden>
+    <label><input type="checkbox" id="uncertain"><span data-text="uncertain"></span></label>
+    <label><input type="checkbox" id="crawl"><span data-text="crawl"></span></label>
+  </aside>
+
+  <div class="navigation">
+    <div role="tablist" class="tabs" aria-label="StackLens">
+      <button type="button" role="tab" id="tech-tab" aria-controls="technology" aria-selected="true" data-text="technology"></button>
+      <button type="button" role="tab" id="site-tab" aria-controls="site" aria-selected="false" tabindex="-1" data-text="site"></button>
+      <button type="button" role="tab" id="history-tab" aria-controls="history" aria-selected="false" tabindex="-1" data-text="history"></button>
+    </div>
+  </div>
+  <main id="content">
+    <section id="technology" role="tabpanel" aria-labelledby="tech-tab">
+      <div id="tech-status" class="status" role="status" aria-live="polite"></div>
+      <div id="detections" class="detections" hidden></div>
+    </section>
+    <section id="site" role="tabpanel" aria-labelledby="site-tab" hidden>
+      <div id="site-status" class="status" role="status" aria-live="polite" hidden></div>
+      <div id="details"></div>
+      <div id="dns-actions" class="dns-actions" hidden>
+        <button type="button" class="outline" id="check-dns" data-text="checkDNS"></button>
+        <small data-text="dnsNote"></small>
+      </div>
+    </section>
+    <section id="history" role="tabpanel" aria-labelledby="history-tab" hidden>
+      <div class="history-actions">
+        <button type="button" class="outline" id="track" disabled></button>
+        <button type="button" class="text-button" id="clear-history" data-text="clearHistory" hidden></button>
+      </div>
+      <div id="history-status" class="history-note" role="status"></div>
+      <div id="timeline"></div>
+    </section>
+  </main>
+  <footer id="footer" hidden>
+    <span id="hostname"></span>
+    <div class="footer-actions">
+      <button id="refresh" class="text-button" type="button" data-text="refresh"></button>
+      <button id="export" type="button" class="outline" disabled>
+        <span class="download-icon" aria-hidden="true"></span><span data-text="export"></span>
+      </button>
+    </div>
+  </footer>
+</body>
+</html>
